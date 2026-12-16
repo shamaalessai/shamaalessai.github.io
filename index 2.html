@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shama Al Essai Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a quiet case-file page. Left rail of mono labels, right column of content. */
+:root {
+  --paper: #f3f5f7;
+  --card: #ffffff;
+  --ink: #14202b;
+  --muted: #5b6875;
+  --line: #d9dfe5;
+  --accent: #0b6b6b;
+  --accent-ink: #ffffff;
+  --display: "IBM Plex Serif", Georgia, serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1720; --card: #16212c; --ink: #e8eef3; --muted: #9aa8b5;
+    --line: #26343f; --accent: #4fc3c3; --accent-ink: #0b1a1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1720; --card: #16212c; --ink: #e8eef3; --muted: #9aa8b5;
+  --line: #26343f; --accent: #4fc3c3; --accent-ink: #0b1a1a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+}
+a { color: var(--accent); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+header.top { padding: 56px 0 40px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-family: var(--mono); font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.1; margin: 10px 0 14px; text-wrap: balance; }
+.lede { max-width: 62ch; font-size: 1.1rem; color: var(--ink); margin: 0 0 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-block; padding: 10px 18px; border-radius: 6px; font-weight: 500; text-decoration: none;
+  border: 1px solid var(--accent); color: var(--accent);
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn:hover { filter: brightness(1.08); }
+
+nav.jump { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; font-family: var(--mono); font-size: 13px; }
+nav.jump a { color: var(--muted); text-decoration: none; }
+nav.jump a:hover { color: var(--accent); }
+
+section { display: grid; grid-template-columns: 170px 1fr; gap: 12px 32px; padding: 40px 0; border-bottom: 1px solid var(--line); }
+section h2 { font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; }
+.col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+.card h3 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 0 0 6px; text-wrap: balance; }
+.meta { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
+.card p { margin: 0 0 12px; max-width: 65ch; }
+.card ul { margin: 0 0 14px; padding-left: 20px; }
+.card li { margin-bottom: 6px; max-width: 65ch; }
+.card .btn { margin-top: 4px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pills li { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.group-label { font-weight: 600; margin: 0 0 8px; }
+.edu h3 { font-size: 1.1rem; }
+dl.contact { display: grid; grid-template-columns: 90px 1fr; gap: 8px 16px; margin: 0; }
+dl.contact dt { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+dl.contact dd { margin: 0; overflow-wrap: anywhere; }
+footer { padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 680px) {
+  section { grid-template-columns: 1fr; padding: 30px 0; }
+  header.top { padding-top: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Portfolio · Sohar, Oman</div>
+    <h1>Shama Rashid Al Essai</h1>
+    <p class="lede">Computer Security and Forensics graduate (GPA 3.3/4.0) from Global College of Engineering and Technology. I study how digital evidence is collected and how identities are protected online, and I build working software.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://razza-om.web.app">Open Razzeh live</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <nav class="jump" aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a href="#activities">Activities</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="col">
+      <article class="card">
+        <h3>Razzeh (رزّه): abaya shops across Oman in one app</h3>
+        <p class="meta">Personal project · Live · Oct–Nov 2026</p>
+        <p>An Arabic, mobile-friendly app that brings abaya shops across Oman together in one place, so a customer can compare shops and order without messaging each one.</p>
+        <ul>
+          <li>Search for abaya shops.</li>
+          <li>Order with your own sizes.</li>
+          <li>Track the order after it is placed.</li>
+        </ul>
+        <a class="btn" href="https://razza-om.web.app">razza-om.web.app</a>
+      </article>
+
+      <article class="card">
+        <h3>eID-based approach for preventing deepfakes in online meetings</h3>
+        <p class="meta">Final year graduation project · 2026</p>
+        <p>Deepfakes let someone impersonate another person on a video call. This project looks at using electronic identity (eID) to verify who is actually in an online meeting.</p>
+        <ul>
+          <li>Researched the risks of deepfake attacks and identity impersonation in online meetings.</li>
+          <li>Studied digital identity concepts and how eID can strengthen verification.</li>
+          <li>Designed an approach to an emerging cybersecurity threat.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="activities">
+    <h2>Activities</h2>
+    <div class="col">
+      <article class="card">
+        <h3>Capture The Flag (CTF) competition</h3>
+        <p class="meta">Participant</p>
+        <p>Took part in a CTF cybersecurity competition and worked on hands-on security challenges under time pressure.</p>
+      </article>
+      <article class="card">
+        <h3>Court attendance (academic observation)</h3>
+        <p class="meta">Academic requirement</p>
+        <p>Attended court sessions to see courtroom procedure first-hand, and why documentation, confidentiality and professional conduct matter when digital evidence is presented.</p>
+      </article>
+      <article class="card">
+        <h3>Poster presentation competition and graduation ceremony</h3>
+        <p class="meta">College activities · Appreciation certificate</p>
+        <p>Presented a poster in a college competition, and worked with a team to help organise the college graduation ceremony. Received an appreciation certificate from the college.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="col">
+      <div>
+        <p class="group-label">Cybersecurity and digital forensics</p>
+        <ul class="pills">
+          <li>Digital forensics</li><li>Digital evidence</li><li>Computer crime</li><li>Network security</li><li>Digital identity</li><li>Autopsy</li>
+        </ul>
+      </div>
+      <div>
+        <p class="group-label">Programming</p>
+        <ul class="pills">
+          <li>Python</li><li>Java</li><li>C++</li><li>SQL</li><li>Android Studio</li>
+        </ul>
+      </div>
+      <div>
+        <p class="group-label">Working style</p>
+        <ul class="pills">
+          <li>Report writing</li><li>Attention to detail</li><li>Teamwork</li><li>Following procedures</li>
+        </ul>
+      </div>
+      <div>
+        <p class="group-label">Languages</p>
+        <ul class="pills"><li>Arabic: native</li><li>English: good working proficiency</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="col">
+      <article class="card edu">
+        <h3>BSc in Computer Security and Forensics</h3>
+        <p class="meta">Global College of Engineering and Technology · 2021–2026 · GPA 3.3/4.0 (Very Good)</p>
+        <p>Coursework includes Computer Crime and Digital Evidence, Forensic Computing Practice, Security and Forensic Tools, Secure Computer Networks, Advanced Databases, Mobile Applications and Law, Experts and Justice.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="col">
+      <p style="margin:0;max-width:60ch">I am looking for an entry-level role in cybersecurity, digital forensics or information security in Oman.</p>
+      <dl class="contact">
+        <dt>Email</dt><dd><a href="mailto:shamarashidalessai22@gmail.com">shamarashidalessai22@gmail.com</a></dd>
+        <dt>Phone</dt><dd>+968 95969414</dd>
+        <dt>Location</dt><dd>Sohar, Sultanate of Oman</dd>
+        <dt>Live work</dt><dd><a href="https://razza-om.web.app">razza-om.web.app</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>Shama Rashid Al Essai · Portfolio</footer>
+</div>
+</body>
+</html>
